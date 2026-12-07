@@ -26,10 +26,13 @@ jobs:
           python-version: "3.12"
 
       # today.py uses the standard library only, so there is nothing to pip install.
-      # Add ACCESS_TOKEN (a fine-grained PAT) to unlock the Lines of Code row.
+      # GITHUB_TOKEN gives the REST calls a 5000/h rate limit;
+      # ACCESS_TOKEN (an optional fine-grained PAT) additionally unlocks
+      # the "Lines of Code" row.
       - name: Update README
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USER_NAME: MagicCD
         run: python today.py
 

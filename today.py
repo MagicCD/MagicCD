@@ -373,17 +373,21 @@ def loc_totals(token, owner_id, per_repo, cache):
 
 
 def collect_stats():
-    token = os.environ.get("ACCESS_TOKEN")
+    # ACCESS_TOKEN (a PAT) unlocks Lines of Code and the Contributed count.
+    # GITHUB_TOKEN is the one Actions hands out for free: enough for the REST
+    # endpoints and, more importantly, a 5000/h rate limit instead of 60/h.
+    full_token = os.environ.get("ACCESS_TOKEN") or ""
+    rest_token = full_token or os.environ.get("GITHUB_TOKEN") or ""
     stats = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
     owner_id = None
 
     try:
-        user, _ = http_json(f"https://api.github.com/users/{USER}", token)
+        user, _ = http_json(f"https://api.github.com/users/{USER}", rest_token or None)
         stats["repos"] = user["public_repos"]
         stats["followers"] = user["followers"]
         owner_id = user.get("node_id")
         repos, _ = http_json(
-            f"https://api.github.com/users/{USER}/repos?per_page=100", token)
+            f"https://api.github.com/users/{USER}/repos?per_page=100", rest_token or None)
         stats["stars"] = sum(r["stargazers_count"] for r in repos)
         stats["contributed"] = len(repos)
         commits, per_repo = 0, {}
@@ -391,7 +395,7 @@ def collect_stats():
             if r["fork"]:
                 continue
             try:
-                n = count_commits(r["name"], token)
+                n = count_commits(r["name"], rest_token or None)
                 if n:
                     per_repo[r["name"]] = n
                 commits += n
@@ -407,11 +411,11 @@ def collect_stats():
     except Exception as exc:
         print("  ! contribution scrape failed, using cache:", exc)
 
-    if token and stats.get("_repos") and owner_id:
+    if full_token and stats.get("_repos") and owner_id:
         try:
-            data = graphql(token, CONTRIB_QUERY, {"login": USER})
+            data = graphql(full_token, CONTRIB_QUERY, {"login": USER})
             stats["contributed"] = data["user"]["repositories"]["totalCount"]
-            loc, fresh = loc_totals(token, owner_id, stats["_repos"], stats.get("loc_repos", {}))
+            loc, fresh = loc_totals(full_token, owner_id, stats["_repos"], stats.get("loc_repos", {}))
             stats.update(loc)
             stats["loc_repos"] = fresh
         except Exception as exc:
