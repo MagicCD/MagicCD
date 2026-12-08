@@ -50,7 +50,7 @@ text, tspan {white-space: pre;}
 <text x="536" y="32" fill="#24292f" xml:space="preserve">
 <tspan x="536" y="32">sarexpine@MagicCD ---------------------------------------</tspan>
 <tspan x="536" y="52" class="cc">. </tspan><tspan class="key">OS</tspan><tspan class="cc">: ................ </tspan><tspan class="value">Windows 11, Android 14, Arch Linux</tspan>
-<tspan x="536" y="72" class="cc">. </tspan><tspan class="key">Uptime</tspan><tspan class="cc">: .................... </tspan><tspan class="value">5 years, 4 months, 13 days</tspan>
+<tspan x="536" y="72" class="cc">. </tspan><tspan class="key">Uptime</tspan><tspan class="cc">: .................... </tspan><tspan class="value">5 years, 4 months, 14 days</tspan>
 <tspan x="536" y="92" class="cc">. </tspan><tspan class="key">Host</tspan><tspan class="cc">: ..................... </tspan><tspan class="value">Personal Workspace @ GitHub</tspan>
 <tspan x="536" y="112" class="cc">. </tspan><tspan class="key">Kernel</tspan><tspan class="cc">: ........................ </tspan><tspan class="value">CS Student / Developer</tspan>
 <tspan x="536" y="132" class="cc">. </tspan><tspan class="key">IDE</tspan><tspan class="cc">: ..................... </tspan><tspan class="value">VS Code, Visual Studio, IDEA</tspan>
@@ -66,6 +66,6 @@ text, tspan {white-space: pre;}
 <tspan x="536" y="412">- GitHub Stats ------------------------------------------</tspan>
 <tspan x="536" y="432" class="cc">. </tspan><tspan class="key">Repos</tspan><tspan class="cc">: ................................. </tspan><tspan class="value">13</tspan><tspan> | </tspan><tspan class="key">Stars</tspan><tspan>: </tspan><tspan class="value">11</tspan>
 <tspan x="536" y="452" class="cc">. </tspan><tspan class="key">Commits</tspan><tspan class="cc">: ......................... </tspan><tspan class="value">5,105</tspan><tspan> | </tspan><tspan class="key">Followers</tspan><tspan>: </tspan><tspan class="value">1</tspan>
-<tspan x="536" y="472" class="cc">. </tspan><tspan class="key">Contributions</tspan><tspan class="cc">: ........................ </tspan><tspan class="value">369 (last year)</tspan>
+<tspan x="536" y="472" class="cc">. </tspan><tspan class="key">Contributions</tspan><tspan class="cc">: ........................ </tspan><tspan class="value">384 (last year)</tspan>
 </text>
 </svg>
